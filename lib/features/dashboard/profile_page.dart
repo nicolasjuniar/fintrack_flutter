@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:hive_flutter/hive_flutter.dart';
 
 class ProfilePage extends StatelessWidget {
   const ProfilePage({super.key});
 
-  void logout(BuildContext context) {
+  void logout(BuildContext context) async {
+    final box = Hive.box('myBox');
+    await box.delete('token');
     Navigator.pushReplacementNamed(context, "/login");
   }
 
